@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Resetea márgenes y oculta barras de scroll */
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: transparent;
+    }
+
+    /* El contenedor centra la foto en el espacio de tu columna */
+    .carousel-container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Se adapta a cualquier tamaño sin deformar la imagen */
+    .carousel-container img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px; /* Bordes redondeados estilo Notion */
+      
+      /* Animación suave para cuando abra el dashboard */
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+    }
+
+    /* Clase que activa la aparición suave */
+    .carousel-container img.fade-in {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carousel-container">
+    <img id="random-image" src="" alt="Notion Dashboard">
+  </div>
+
+  <script>
+    // Tu lista fija de 15 imágenes
+    const images = [
+      "https://i.postimg.cc/kRMD5S3K/1037446464180612492.jpg",
+      "https://i.postimg.cc/FkF1KS5k/301600506296345815.jpg",
+      "https://i.postimg.cc/bSYdvnct/727261039872618540.jpg",
+      "https://i.postimg.cc/0K5rNSRJ/893542382332139622.jpg",
+      "https://i.postimg.cc/T52hPbML/902901425284051157.jpg",
+      "https://i.postimg.cc/kRMD5S3Q/current-mood-board-as-long-as-it-makes-sense.jpg",
+      "https://i.postimg.cc/646TQZJC/descarga-(5).jpg",
+      "https://i.postimg.cc/30rWwG5C/descarga-(6).jpg",
+      "https://i.postimg.cc/dZQD0CPj/descarga-(7).jpg",
+      "https://i.postimg.cc/N2GL0XqD/descarga-(8).jpg",
+      "https://i.postimg.cc/MfZXGB2t/Lately-this-has-been-on-my-mind.jpg",
+      "https://i.postimg.cc/vx8DmnFP/love-this-vid.jpg",
+      "https://i.postimg.cc/xNjqdmDx/Motivation.jpg",
+      "https://i.postimg.cc/5Q9jtzdk/real.jpg",
+      "https://i.postimg.cc/Lg4hsPKJ/whisper-softthoughts-idkifeelweird.jpg"
+    ];
+
+    function displayRandomImage() {
+      if (images.length === 0) return;
+      
+      // Selecciona una posición completamente al azar del 0 al 14
+      const randomIndex = Math.floor(Math.random() * images.length);
+      const imgElement = document.getElementById('random-image');
+      
+      // Asigna la foto aleatoria
+      imgElement.src = images[randomIndex];
+      
+      // Activa el efecto visual después de que cargue la foto
+      imgElement.onload = function() {
+        imgElement.classList.add('fade-in');
+      };
+    }
+
+    // Se ejecuta automáticamente al abrir la página
+    window.onload = displayRandomImage;
+  </script>
+
+</body>
+</html>
